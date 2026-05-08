@@ -1,0 +1,85 @@
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+
+const Hero = () => {
+  return (
+    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-black/20 to-transparent" />
+      
+      {/* Hero Image */}
+      <div className="absolute inset-0">
+        <img
+          src="/api/placeholder/1920/1080"
+          alt="Fashion Model"
+          className="w-full h-full object-cover"
+        />
+      </div>
+
+      {/* Content */}
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="relative z-10 text-center text-white max-w-4xl mx-auto px-4"
+      >
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="text-5xl md:text-7xl font-serif font-light mb-6 leading-tight"
+        >
+          Timeless <span className="font-bold text-6xl md:text-8xl">Elegance</span>
+        </motion.h1>
+        
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="text-xl md:text-2xl mb-12 max-w-2xl mx-auto leading-relaxed"
+        >
+          Discover premium fashion crafted for the modern individual. 
+          Quality meets style in every detail.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+        >
+          <Link
+            to="/shop"
+            className="btn-primary text-lg px-10 py-4 shadow-2xl"
+          >
+            Shop Collection
+          </Link>
+          <Link
+            to="/collections"
+            className="btn-secondary text-lg px-10 py-4"
+          >
+            View All
+          </Link>
+        </motion.div>
+      </motion.div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.6 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+      >
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+          <motion.div
+            animate={{ y: [0, 20, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+            className="w-1 h-3 bg-white rounded-full mt-2"
+          />
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+export default Hero;
